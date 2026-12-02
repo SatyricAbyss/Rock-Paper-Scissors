@@ -1,31 +1,40 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf8"/>
-        <title>Rock Paper Scissors game</title>
-        <script src="https://kit.fontawesome.com/08876c59f2.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" href="css/style.css"/>
-    </head>
-    <body onLoad="setUserOnScreen();">
-        <section class="flex center column">
-            <input type="text" id="userName" placeholder="Enter a new username" class="topOfPage"></input>
-            <div class="save-buttons">
-                <button onClick="saveData()" class="storeUserButton">Save game</button>
-                <button onClick="getData()" class="storeUserButton">Load game</button>
-                <button onClick="resetData()" class="storeUserButton">Reset game</button>
-            </div>
-            <h1 id="welcomeUser"></h1>
-        </section>
-        <section class="flex center">
-            <button onClick="playGame('rock');" class="gameButton"><i class="fas fa-5x fa-hand-rock"></i></button>
-            <button onClick="playGame('paper');" class="gameButton"><i class="fas fa-5x fa-sticky-note"></i></button>
-            <button onClick="playGame('scissors');" class="gameButton"><i class="fas fa-5x fa-cut"></i></button>
-        </section>
-        <section class="flex column center">
-            <h1 id="gameOutcome"></h1>
-            <p id="computerChoice"></p>
-            <p id="playerChoice"></p>
-        </section>
-        <script src="js/game.js"></script>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151d">
+  <meta name="description" content="Rock Paper Scissors. Challenge another player or play the computer. No accounts required.">
+  <title>Rock Paper Scissors</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="app">
+    <header class="topbar"><a class="brand" href="/">RPS<span> / </span>arena</a><button id="theme" class="tonal" type="button" aria-label="Toggle light and dark theme">Theme</button></header>
+    <section class="hero"><p class="eyebrow">THE CLASSIC GAME, REIMAGINED</p><h1>Rock. Paper.<br><em>Scissors.</em></h1><p>Three moves. First to five wins. No account needed.</p></section>
+    <section id="home" class="mode-grid" aria-label="Choose game mode">
+      <button id="online" class="mode online" type="button"><span class="mode-icon" aria-hidden="true">↗</span><strong>Find an opponent</strong><span>Real-time online matchmaking</span><span class="action">Play online →</span></button>
+      <button id="computer" class="mode cpu" type="button"><span class="mode-icon" aria-hidden="true">◎</span><strong>Play the computer</strong><span>Instant practice, even without the game server</span><span class="action">Start playing →</span></button>
+    </section>
+    <section id="arena" class="arena" hidden aria-label="Game arena">
+      <div class="arena-top"><button id="leave" class="tonal" type="button">← Exit game</button><span id="mode-label" class="chip"></span></div>
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="score"><span id="you-name">You</span><strong id="you-score">0</strong><small>WINS</small></div>
+        <div class="versus"><span id="round">Round 1</span><strong>VS</strong><span id="draws">0 draws</span></div>
+        <div class="score opponent"><span id="opponent-name">Opponent</span><strong id="opponent-score">0</strong><small>WINS</small></div>
+      </div>
+      <div class="status"><h2 id="status" role="status" aria-live="polite"></h2><p id="detail"></p><p id="timer" aria-live="off"></p></div>
+      <div id="reveal" class="reveal" hidden><div><span>You</span><strong id="your-reveal"></strong></div><div><span>Opponent</span><strong id="their-reveal"></strong></div></div>
+      <div class="moves" id="moves" aria-label="Choose your move">
+        <button data-move="rock" type="button"><span aria-hidden="true">✊</span>Rock</button>
+        <button data-move="paper" type="button"><span aria-hidden="true">✋</span>Paper</button>
+        <button data-move="scissors" type="button"><span aria-hidden="true">✌</span>Scissors</button>
+      </div>
+      <button id="next" class="primary" type="button" hidden>Next round</button>
+      <button id="retry" class="primary" type="button" hidden>Find opponent</button>
+    </section>
+    <footer><span>Rock Paper Scissors · 2.0</span><span>No accounts. No tracking. Just play.</span></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
