@@ -28,6 +28,8 @@ test('queue, hidden choices, duplicate/stale rejection, scoring, ready and finis
     if(round<5){send(p,'ready',{matchId:id,round});assert.equal(t.a.phase,'result');send(q,'ready',{matchId:id,round});assert.equal(t.a.round,round+1);assert.equal(t.b.opponentMove,null);}
   }
   assert.equal(t.a.phase,'finished');assert.equal(t.a.matchOutcome,'win');assert.equal(t.b.matchOutcome,'loss');
+  t.lobby.detach(p);assert.equal(t.b.phase,'finished');assert.equal(t.b.matchOutcome,'loss');
+  send(q,'queue');assert.equal(t.b.status,'queued');
 });
 test('draws, disconnect and expiry',()=>{
   const t=setup(),{p,q,send}=t,id=t.a.matchId;

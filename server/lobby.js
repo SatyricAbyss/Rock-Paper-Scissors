@@ -26,7 +26,7 @@ export function createLobby({ now = Date.now, timeout = ROUND_MS } = {}) {
     matches.delete(m);
     for (const p of m.players) {
       p.match = null;
-      if (players.has(p)) idle(p, p === leaver ? '' : notice);
+      if (players.has(p) && (m.phase !== 'finished' || p === leaver)) idle(p, p === leaver ? '' : notice);
     }
   }
   function attach(sendMessage) {

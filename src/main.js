@@ -76,7 +76,7 @@ function render() {
   updateTimer();
 }
 function updateTimer(){
-  const deadline=state?.status==='match'&&mode==='online'&&state.deadline;
+  const deadline=state?.status==='match'&&state.phase!=='finished'&&mode==='online'&&state.deadline;
   set('timer',deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000))+'s remaining':'');
 }
 setInterval(updateTimer,1000);
